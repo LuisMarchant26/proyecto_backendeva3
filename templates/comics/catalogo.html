@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load comics_extras %}
+
+{% block title %}Catálogo | Tienda de Cómics{% endblock %}
+
+{% block content %}
+<h1>Catálogo de cómics</h1>
+<form method="get" class="filters">
+    <input type="search" name="q" value="{{ consulta }}" placeholder="Buscar por título">
+    <select name="editorial">
+        <option value="">Todas las editoriales</option>
+        {% for editorial in editoriales %}
+            <option value="{{ editorial.pk }}" {% if editorial_seleccionada == editorial.pk|stringformat:'s' %}selected{% endif %}>
+                {{ editorial.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filtrar</button>
+</form>
+
+<div class="grid">
+{% for comic in comics %}
+    <article class="card">
+        {% if comic.portada %}
+            <img src="{{ comic.portada.url }}" alt="Portada de {{ comic.titulo }}">
+        {% endif %}
+        <h2><a href="{% url 'comics:detalle' comic.pk %}">{{ comic.titulo }}</a></h2>
+        <p>{{ comic.editorial.nombre }}</p>
+        <p class="price">{{ comic.precio|pesos }}</p>
+        {% if comic.stock == 0 %}<p class="sold-out">Agotado</p>{% endif %}
+    </article>
+{% empty %}
+    <p>No se encontraron cómics disponibles.</p>
+{% endfor %}
+</div>
+{% endblock %}

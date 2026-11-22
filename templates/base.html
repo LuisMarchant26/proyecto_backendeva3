@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-cl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Tienda de Cómics{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'comics:catalogo' %}">Tienda de Cómics</a>
+        <nav>
+            <a href="{% url 'comics:catalogo' %}">Catálogo</a>
+            <a href="/admin/">Administración</a>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

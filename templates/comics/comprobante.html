@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load comics_extras %}
+
+{% block title %}Comprobante de reserva{% endblock %}
+
+{% block content %}
+<section class="receipt">
+    <h1>Comprobante de reserva</h1>
+    <p><strong>Código:</strong> {{ reserva.codigo }}</p>
+    <p><strong>Cómic:</strong> {{ reserva.comic.titulo }}</p>
+    <p><strong>Nombre:</strong> {{ reserva.nombre }}</p>
+    <p><strong>RUT:</strong> {{ reserva.rut }}</p>
+    <p><strong>Cantidad:</strong> {{ reserva.cantidad }}</p>
+    <p><strong>Total:</strong> {{ reserva.total|pesos }}</p>
+    <p><strong>Fecha y hora:</strong> {{ reserva.fecha_reserva|date:"d/m/Y H:i" }}</p>
+    <a class="button" href="{% url 'comics:catalogo' %}">Volver al catálogo</a>
+</section>
+{% endblock %}

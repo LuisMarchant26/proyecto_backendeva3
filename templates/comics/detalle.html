@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load comics_extras %}
+
+{% block title %}{{ comic.titulo }} | Tienda de Cómics{% endblock %}
+
+{% block content %}
+<article class="detail">
+    {% if comic.portada %}
+        <img src="{{ comic.portada.url }}" alt="Portada de {{ comic.titulo }}">
+    {% endif %}
+    <div>
+        <h1>{{ comic.titulo }}</h1>
+        <p><strong>Editorial:</strong> {{ comic.editorial.nombre }}</p>
+        <p><strong>Precio:</strong> {{ comic.precio|pesos }}</p>
+        <p><strong>Tomo:</strong> {{ comic.tomo }}</p>
+        <p><strong>Tapa dura:</strong> {% if comic.tapa_dura %}Sí{% else %}No{% endif %}</p>
+        <p><strong>Stock:</strong> {{ comic.stock }} ejemplares</p>
+        <p><strong>Páginas:</strong> {{ comic.paginas }}</p>
+        {% if comic.isbn %}<p><strong>ISBN:</strong> {{ comic.isbn }}</p>{% endif %}
+        {% if comic.descripcion %}<p>{{ comic.descripcion }}</p>{% endif %}
+        {% if comic.stock > 0 %}
+            <a class="button" href="{% url 'comics:reservar' comic.pk %}">Reservar cómic</a>
+        {% else %}
+            <p class="sold-out">Agotado</p>
+        {% endif %}
+    </div>
+</article>
+{% endblock %}
