@@ -58,6 +58,7 @@ class Comic(models.Model):
     descripcion = models.TextField('Descripción', blank=True)
     isbn = models.CharField('ISBN', max_length=20, blank=True)
     paginas = models.PositiveIntegerField('Páginas', default=100)
+    oferta = models.PositiveBigIntegerField("precio"+precio*10/100)
 
     class Meta:
         verbose_name = 'Cómic'
